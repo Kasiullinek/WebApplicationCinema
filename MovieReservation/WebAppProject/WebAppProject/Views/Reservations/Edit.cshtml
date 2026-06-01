@@ -1,0 +1,45 @@
+@model WebAppProject.ViewModels.ReservationFormVM
+
+@{
+    ViewData["Title"] = "Edit reservation";
+}
+
+<div class="form-shell">
+    <h1 class="h2 mb-4">Edit reservation</h1>
+
+    <form asp-action="Edit" method="post" class="row g-3" data-reservation-form>
+        <input asp-for="ID" type="hidden" />
+        <input asp-for="MovieID" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="col-12">
+            <label asp-for="ScreeningID" class="form-label"></label>
+            <select asp-for="ScreeningID" asp-items="Model.Screenings" class="form-select" data-screening-select>
+                <option value="">Choose screening</option>
+            </select>
+            <span asp-validation-for="ScreeningID" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Seats" class="form-label"></label>
+            <input asp-for="Seats" class="form-control" data-seat-input />
+            <span asp-validation-for="Seats" class="text-danger"></span>
+        </div>
+        <div class="col-md-8">
+            <label asp-for="Notes" class="form-label"></label>
+            <input asp-for="Notes" class="form-control" />
+            <span asp-validation-for="Notes" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <div class="reservation-summary" data-reservation-summary>Choose a screening and number of seats.</div>
+        </div>
+        <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Save changes</button>
+            <a asp-action="Index" class="btn btn-outline-dark">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

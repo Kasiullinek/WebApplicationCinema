@@ -1,0 +1,45 @@
+@model WebAppProject.Models.ScreeningModel
+
+@{
+    ViewData["Title"] = "Add screening";
+}
+
+<div class="form-shell">
+    <h1 class="h2 mb-4">Add screening</h1>
+
+    <form asp-action="Add" method="post" class="row g-3">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="col-md-6">
+            <label asp-for="MovieID" class="form-label"></label>
+            <select asp-for="MovieID" asp-items="ViewBag.Movies" class="form-select">
+                <option value="">Choose movie</option>
+            </select>
+            <span asp-validation-for="MovieID" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="StartTime" class="form-label"></label>
+            <input asp-for="StartTime" type="datetime-local" value="@Model.StartTime.ToString("yyyy-MM-ddTHH:mm")" class="form-control" />
+            <span asp-validation-for="StartTime" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="HallName" class="form-label"></label>
+            <input asp-for="HallName" class="form-control" />
+            <span asp-validation-for="HallName" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Capacity" class="form-label"></label>
+            <input asp-for="Capacity" class="form-control" />
+            <span asp-validation-for="Capacity" class="text-danger"></span>
+        </div>
+        <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a asp-action="Index" class="btn btn-outline-dark">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

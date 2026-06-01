@@ -1,0 +1,74 @@
+@model IEnumerable<WebAppProject.Models.ReservationModel>
+
+@{
+    ViewData["Title"] = "My reservations";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible" role="alert">
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["AlertMessage"] != null)
+{
+    <div class="alert alert-warning alert-dismissible" role="alert">
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        @TempData["AlertMessage"]
+    </div>
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h2 mb-1">My reservations</h1>
+        <p class="text-muted mb-0">Preview, edit or cancel your movie reservations.</p>
+    </div>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Reserve another movie</a>
+</div>
+
+@if (Model.Any())
+{
+    <div class="row g-3">
+        @foreach (var reservation in Model)
+        {
+            <div class="col-lg-6">
+                <div class="card reservation-card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between gap-2 mb-2">
+                            <h2 class="h5 mb-0">@reservation.Screening?.Movie?.Title</h2>
+                            <span class="badge reservation-status reservation-status-@reservation.Status.ToLowerInvariant()">@reservation.Status</span>
+                        </div>
+                        <p class="mb-1"><strong>Date:</strong> @reservation.Screening?.StartTime.ToString("dd.MM.yyyy HH:mm")</p>
+                        <p class="mb-1"><strong>Hall:</strong> @reservation.Screening?.HallName</p>
+                        <p class="mb-1"><strong>Seats:</strong> @reservation.Seats</p>
+                        @if (!string.IsNullOrWhiteSpace(reservation.Notes))
+                        {
+                            <p class="text-muted mb-3">@reservation.Notes</p>
+                        }
+                        <div class="d-flex gap-2 mt-3">
+                            @if (reservation.Status == ReservationStatus.Pending)
+                            {
+                                <a asp-action="Edit" asp-route-id="@reservation.ID" class="btn btn-sm btn-outline-dark">Edit</a>
+                            }
+                            @if (reservation.Status == ReservationStatus.Pending || reservation.Status == ReservationStatus.Approved)
+                            {
+                                <form asp-action="Cancel" asp-route-id="@reservation.ID" method="post" onsubmit="return confirm('Cancel this reservation?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                                </form>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="empty-state rounded-4 p-5 text-center">
+        <h2 class="h4">You do not have reservations yet</h2>
+        <p class="text-muted">Choose a movie and reserve a screening time.</p>
+    </div>
+}

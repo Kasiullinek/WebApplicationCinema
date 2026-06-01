@@ -1,0 +1,67 @@
+@model IEnumerable<WebAppProject.Models.ReservationModel>
+
+@{
+    ViewData["Title"] = "Manage reservations";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible" role="alert">
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["AlertMessage"] != null)
+{
+    <div class="alert alert-warning alert-dismissible" role="alert">
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        @TempData["AlertMessage"]
+    </div>
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h2 mb-1">Reservations</h1>
+        <p class="text-muted mb-0">Approve or reject user reservations.</p>
+    </div>
+    <a asp-controller="AdminDashboard" asp-action="Index" class="btn btn-outline-dark">Dashboard</a>
+</div>
+
+<div class="table-responsive admin-table-card">
+    <table class="table align-middle mb-0">
+        <thead>
+            <tr>
+                <th>Movie</th>
+                <th>User</th>
+                <th>Screening</th>
+                <th>Seats</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var reservation in Model)
+            {
+                <tr>
+                    <td>@reservation.Screening?.Movie?.Title</td>
+                    <td>@reservation.User?.Email</td>
+                    <td>@reservation.Screening?.StartTime.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@reservation.Seats</td>
+                    <td><span class="badge reservation-status reservation-status-@reservation.Status.ToLowerInvariant()">@reservation.Status</span></td>
+                    <td class="text-end">
+                        @if (reservation.Status == ReservationStatus.Pending)
+                        {
+                            <form asp-action="Approve" asp-route-id="@reservation.ID" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                            </form>
+                            <form asp-action="Reject" asp-route-id="@reservation.ID" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Reject</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
